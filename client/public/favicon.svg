@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #4A90E2; /* Un azul profesional y amigable */
+      }
+      .cls-2 {
+        fill: #50E3C2; /* Un verde turquesa brillante para el sorteo */
+      }
+      .cls-3 {
+        fill: #FFFFFF; /* Blanco para los detalles internos */
+      }
+    </style>
+  </defs>
+  <g id="capa_1" data-name="Capa 1">
+    <path class="cls-2" d="M26,10V22a4,4,0,0,1-4,4H10a4,4,0,0,1-4-4V10A4,4,0,0,1,10,6H22A4,4,0,0,1,26,10Z"/>
+    
+    <path class="cls-1" d="M10,8a2,2,0,0,0-2,2V22a2,2,0,0,0,2,2H22a2,2,0,0,0,2-2V10a2,2,0,0,0-2-2Zm12,14H10V10H22Z"/>
+    
+    <circle class="cls-3" cx="16" cy="14" r="2.5"/>
+    <path class="cls-3" d="M20,19a4,4,0,0,0-4-4h0a4,4,0,0,0-4,4v1h8Z"/>
+    
+    <rect class="cls-1" x="15" y="21" width="2" height="1" rx="0.5"/>
+    <rect class="cls-1" x="18" y="21" width="2" height="1" rx="0.5"/>
+    <rect class="cls-1" x="12" y="21" width="2" height="1" rx="0.5"/>
+  </g>
+</svg>

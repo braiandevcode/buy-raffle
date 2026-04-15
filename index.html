@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Gestor de Sorteos | Panel de Control</title>
+    <meta name="description" content="Gestiona tus sorteos de forma fácil: registra compradores, asigna números en el tablero y comparte el estado en tiempo real.">
+    <meta name="keywords" content="sorteo, rifa, gestión de números, tablero interactivo, participantes, organizar sorteo">
+    <meta name="author" content="Tu Nombre o Empresa">
+
+    <meta property="og:title" content="Panel de Control - Sorteos">
+    <meta property="og:description" content="Organiza tu rifa, asigna números y comparte el tablero con un solo clic.">
+    <meta property="og:type" content="website">
+   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <link rel="alternate icon" type="image/png" href="/favicon-32x32.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="./client/src/index.css">
+</head>
+<body>
+    <div class="toast-stack" aria-live="polite" aria-atomic="true" data-toast-stack></div>
+
+    <main class="app-shell">
+        <section class="app-hero">
+            <p class="app-hero__eyebrow">SORTEO</p>
+            <h1 class="app-hero__title">Organiza tu sorteo y asigna números</h1>
+            <p class="app-hero__copy">
+                Ingresa un nombre, elige los números en el tablero y guarda la venta.
+            </p>
+        </section>
+
+        <nav class="view-tabs" aria-label="Navegacion principal">
+            <button class="view-tabs__button is-active" type="button" data-view-tab="buy">
+                <span class="icon-label"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i><span>Vender números</span></span>
+            </button>
+            <button class="view-tabs__button" type="button" data-view-tab="records">
+                <span class="icon-label"><i class="bi bi-people-fill" aria-hidden="true"></i><span>Participantes</span></span>
+            </button>
+        </nav>
+
+        <section class="dashboard">
+            <section class="dashboard__panel dashboard__panel--purchase is-active" data-view-panel="buy">
+                <aside class="panel panel--form">
+                    <div class="panel__header panel__header--compact">
+                        <p class="panel__eyebrow">DATOS DE VENTA</p>
+                        <h2 class="panel__title" data-form-title>Nueva anotación</h2>
+                        <p class="panel__text" data-form-copy>
+                            Anota quién compra, selecciona sus números y guarda para terminar.
+                        </p>
+                    </div>
+
+                    <div class="workflow-hint" aria-label="Pasos del flujo">
+                        <span class="workflow-hint__item"><i class="bi bi-person-badge" aria-hidden="true"></i><span>1. Quién compra</span></span>
+                        <span class="workflow-hint__item"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i><span>2. Elige números</span></span>
+                        <span class="workflow-hint__item"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>3. Listo</span></span>
+                    </div>
+
+                    <form class="buyer-form" id="buyer-form">
+                        <div class="composer-sticky">
+                            <label class="field">
+                                <span class="field__label">NOMBRE DEL COMPRADOR</span>
+                                <input
+                                    class="field__input"
+                                    id="buyer-name"
+                                    name="buyerName"
+                                    type="text"
+                                    maxlength="80"
+                                    placeholder="Ej: María Fernandez"
+                                    autocomplete="off"
+                                >
+                                <small class="field__feedback" data-name-feedback></small>
+                            </label>
+
+                            <div class="action-group" data-primary-actions>
+                                <button class="btn btn--primary" type="button" id="open-number-modal" data-submit-button><span class="icon-label"><i class="bi bi-grid-3x3-gap-fill" aria-hidden="true"></i><span>Elegir números en el tablero</span></span></button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="status-box">
+                        <p class="status-box__title">¿Cómo elegir números?</p>
+                        <p class="status-box__message" data-status-message>
+                            Primero escribe quién compra y luego toca los números que quieras en el tablero.
+                        </p>
+                    </div>
+                </aside>
+            </section>
+
+            <aside class="dashboard__sidebar panel panel--list" data-view-panel="records">
+                <div class="panel__header">
+                    <p class="panel__eyebrow">LISTA DE VENTAS</p>
+                    <h2 class="panel__title">Números ya asignados</h2>
+                    <p class="panel__text">
+                        Aquí puedes ver y gestionar a tus participantes. Los datos se guardan automáticamente en este navegador.
+                    </p>
+                </div>
+
+                <div class="records-toolbar">
+                    <label class="records-toolbar__toggle">
+                        <input type="checkbox" id="bulk-delete-toggle">
+                        <span class="records-toolbar__control"></span>
+                        <span class="records-toolbar__label">
+                            <i class="bi bi-trash3" aria-hidden="true"></i>
+                            <span>Habilitar borrado</span>
+                        </span>
+                    </label>
+
+                    <button class="btn btn--danger" type="button" id="bulk-delete-button" disabled>
+                        <span class="icon-label"><i class="bi bi-trash3-fill" aria-hidden="true"></i><span>Eliminar seleccionados</span></span>
+                    </button>
+                </div>
+
+                <div class="buyer-list" id="buyer-list">
+                    <article class="empty-state">
+                        <p class="empty-state__title">Aún no hay ventas anotadas</p>
+                        <p class="empty-state__copy">
+                            Cuando registres a un comprador, aparecerá en esta lista con sus números.
+                        </p>
+                    </article>
+                </div>
+
+                <section class="share-card">
+                    <div class="panel__header panel__header--compact">
+                        <p class="panel__eyebrow">ENVIAR TABLERO</p>
+                        <h2 class="panel__title">Comparte el estado del sorteo</h2>
+                        <p class="panel__text">
+                            Muestra a todos qué números quedan disponibles enviando una imagen del tablero actual.
+                        </p>
+                    </div>
+
+                    <div class="share-card__guide" aria-label="Guia de compartido">
+                        <p class="share-card__title">¿Cómo compartir?</p>
+                        <p class="share-card__step"><i class="bi bi-1-circle-fill" aria-hidden="true"></i><span>Presiona el botón "Compartir".</span></p>
+                        <p class="share-card__step"><i class="bi bi-2-circle-fill" aria-hidden="true"></i><span>Elige por dónde enviarlo (WhatsApp, Instagram, etc).</span></p>
+                        <p class="share-card__step"><i class="bi bi-3-circle-fill" aria-hidden="true"></i><span>Si tu equipo no es compatible, la imagen se descargará sola.</span></p>
+                    </div>
+
+                    <div class="share-card__actions">
+                        <button class="btn btn--primary" type="button" id="download-board"><span class="icon-label"><i class="bi bi-download" aria-hidden="true"></i><span>Descargar imagen</span></span></button>
+                        <button class="btn btn--ghost" type="button" id="share"><span class="icon-label"><i class="bi bi-share-fill" aria-hidden="true"></i><span>Compartir</span></span></button>
+                    </div>
+                </section>
+            </aside>
+        </section>
+    </main>
+
+    <div class="modal-backdrop is-hidden" data-number-modal>
+        <section class="number-modal" role="dialog" aria-modal="true" aria-labelledby="number-modal-title">
+            <header class="number-modal__header">
+                <div>
+                    <p class="panel__eyebrow">MAPA DE NÚMEROS</p>
+                    <h2 class="panel__title" id="number-modal-title">Toca los números para elegir</h2>
+                    <p class="panel__text" data-modal-copy>
+                        Selecciona los números libres para este comprador y confirma para terminar el registro.
+                    </p>
+                </div>
+                <button class="modal-close" type="button" id="close-number-modal" aria-label="Cerrar ventana">
+                    <span class="icon-label"><i class="bi bi-x-lg" aria-hidden="true"></i><span>Cerrar</span></span>
+                </button>
+            </header>
+
+            <div class="stats-grid stats-grid--compact">
+                <article class="stat-card">
+                    <span class="stat-card__label">LIBRES</span>
+                    <strong class="stat-card__value" data-stat-available>100</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-card__label">VENDIDOS</span>
+                    <strong class="stat-card__value" data-stat-occupied>0</strong>
+                </article>
+                <article class="stat-card">
+                    <span class="stat-card__label">PERSONAS</span>
+                    <strong class="stat-card__value" data-stat-buyers>0</strong>
+                </article>
+            </div>
+
+            <div class="board-legend">
+                <span class="legend-pill legend-pill--available">Libre</span>
+                <span class="legend-pill legend-pill--selected">Tu elección</span>
+                <span class="legend-pill legend-pill--taken">Vendido</span>
+            </div>
+
+            <div class="grid-shell grid-shell--modal">
+                <div class="number-grid is-locked" id="grid" aria-live="polite"></div>
+            </div>
+
+            <footer class="number-modal__footer">
+                <button class="btn btn--ghost" type="button" id="cancel-number-modal"><span class="icon-label"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i><span>Volver atrás</span></span></button>
+                <button class="btn btn--primary" type="button" id="confirm-number-modal"><span class="icon-label"><i class="bi bi-check2-circle" aria-hidden="true"></i><span>Confirmar y guardar</span></span></button>
+            </footer>
+        </section>
+    </div>
+
+    <script type="module" src="./client/src/index.js"></script>
+</body>
+</html>
